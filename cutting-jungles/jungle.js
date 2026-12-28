@@ -200,11 +200,11 @@ function lionTo(y){y=Math.max(300,Math.min(985,y));
 let pinned=false;
 function onScroll(){if(pinned)return;const r=svg.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
  const cy=innerHeight*0.55;lionTo((cy-r.top)/r.height*1180)}
-addEventListener("scroll",()=>{pinned=false;requestAnimationFrame(onScroll)},{passive:true});
-lionTo(985);setTimeout(onScroll,50);
+if(!window.LIGHT){addEventListener("scroll",()=>{pinned=false;requestAnimationFrame(onScroll)},{passive:true});setTimeout(onScroll,50)}
+lionTo(985);
 // switch and progress in the header
 const bar=document.createElement("div");bar.id="jbar";
-bar.innerHTML=`<button class="btn" type="button" id="jtog"></button><button class="btn" type="button" data-jh="j-intro">How the jungle works</button><span id="jprog"></span>`;
+bar.innerHTML=`<button class="btn" type="button" id="jtog"></button><button class="btn" type="button" data-jh="j-intro">How the jungle works</button><span id="jprog"></span><a href="${window.LIGHT?"./":"light.html"}${location.hash}" id="jlight">${window.LIGHT?"Full version":"Light version for phones"}</a>`;
 document.querySelector("header .attr").before(bar);
 bar.addEventListener("click",e=>{if(e.target.id==="jtog"){on=!on;store.set("cj-on",on);apply()}else if(e.target.dataset.jh)M.go(e.target.dataset.jh)});
 function apply(){document.body.classList.toggle("jhide",!on);document.getElementById("jtog").textContent=on?"Hide the jungle":"Show the jungle";document.getElementById("jtog").setAttribute("aria-pressed",on)}

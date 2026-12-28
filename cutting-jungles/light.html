@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutting Jungles (light)</title>
+<meta name="claude:search" content="Cutting Jungles, an interactive study walk built on the glowing Mādhurya-kādambinī bhakti vine under a full moon. Golden glare, painted mangoes and thorn vines grow around the creeper; tap each to read a misconception about impersonalism, Māyāvāda or sahajiyā, the ācārya’s answer and the scanned source page, then chant Hare Kṛṣṇa to clear it. A lion walks up the creeper beside the reader.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,500;1,400&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060a1c;--bg2:#0b1230;--ink:#ece9ff;--dim:#a9a6cf;--cy:#72f2e6;--vi:#a593ff;--moon:#fbf6e4;--jas:#fff7dc;--pk:#ffb6dc;--line:#24305e;--card:#0d1533}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.6 "Noto Serif",Georgia,serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Noto Serif Display","Noto Serif",Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+a{color:var(--cy)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+header{padding:20px max(4vw,16px) 10px;background:linear-gradient(#030614,var(--bg))}
+header h1{font-size:clamp(32px,5vw,50px);color:var(--moon)}
+header p{margin:6px 0 0;color:var(--dim);font-size:16px}
+header p.home{margin:0 0 8px;font-size:14px}header p.home a{text-decoration:none}
+#prog{color:var(--cy)}
+.attr{margin-top:12px;max-width:980px;font-size:14px;line-height:1.5;color:var(--dim);border-left:2px solid var(--vi);padding-left:12px}.attr p{margin:0 0 6px}.attr b{color:var(--ink);font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,16px);position:sticky;top:0;z-index:5;background:rgba(6,10,28,.92);border-bottom:1px solid var(--line)}
+.chips button{flex:none;min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.chips button.on{border-color:var(--cy);color:var(--cy)}
+.chips small{color:var(--dim);margin-left:4px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:980px){main{grid-template-columns:minmax(0,560px) minmax(0,1fr)}#reader{position:sticky;top:69px;height:calc(100vh - 69px);overflow-y:auto;border-left:1px solid var(--line)}#close{display:none}}
+#treewrap{position:relative}
+svg#tree{display:block;width:100%;height:auto}
+.lab{cursor:pointer}
+.lab rect{fill:rgba(8,14,40,.82);stroke:rgba(114,242,230,.45)}
+.lab text{fill:var(--ink);font:500 19px "Noto Serif Display",Georgia,serif;text-anchor:middle}
+.lab text.sub{font:italic 13px "Noto Serif",Georgia,serif;fill:var(--dim)}
+.lab:hover rect,.lab.on rect{stroke:var(--cy);stroke-width:2}
+.prema circle{fill:transparent;stroke:none}.prema text{fill:#4a1238;font-size:20px}.prema text.sub{fill:#7a3a63;font-size:13px}.prema:hover circle,.prema.on circle{stroke:var(--cy);stroke-width:2}
+.it{cursor:pointer}
+.it .hit{fill:transparent}
+.it:hover .b,.it.on .b{stroke:#fff;stroke-width:1.5}
+.it.done .b{fill:var(--cy)}
+.grow{transform-box:fill-box;transform-origin:center;animation:pop .9s both cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+#stem{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 3.2s .2s forwards ease-out}
+#stemglow{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 3.2s .2s forwards ease-out}
+@keyframes draw{to{stroke-dashoffset:0}}
+.seed{animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:.9}to{transform:translateY(-520px);opacity:0}}
+.rain{animation:fall 2.8s linear infinite}
+@keyframes fall{from{transform:translateY(-120px)}to{transform:translateY(120px)}}
+.shim{animation:shim 4s ease-in-out infinite alternate}
+@keyframes shim{from{opacity:.25}to{opacity:.85}}
+#tip{position:absolute;pointer-events:none;background:#0d1533;border:1px solid var(--cy);padding:6px 10px;border-radius:8px;font-size:14px;max-width:260px;display:none;z-index:4}
+#reader{background:var(--bg2)}
+#rin{max-width:720px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+@media(max-width:979px){#reader{position:fixed;inset:0;z-index:20;overflow-y:auto;transform:translateY(100%);transition:transform .35s ease}#reader.open{transform:none}}
+#close{position:sticky;top:0;display:block;margin-left:auto;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer;z-index:2}
+.kick{color:var(--cy);font-size:15px;margin:0 0 6px}
+#rin h2{font-size:clamp(26px,3.4vw,36px);color:var(--moon);margin-bottom:16px}
+.sk{white-space:pre-line;font-style:italic;color:var(--cy);background:rgba(114,242,230,.06);border-left:2px solid var(--cy);padding:12px 16px;border-radius:0 8px 8px 0;line-height:1.75}
+h3{font-size:22px;color:var(--vi);margin:26px 0 8px}
+.v{white-space:pre-line;font-style:italic;color:#bdf5ef;margin:14px 0 14px 1.2em;line-height:1.7}
+.q{margin:12px 0 12px 1.2em;color:#d9d6f3;border-left:1px solid var(--line);padding-left:12px}
+p{margin:0 0 12px}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;font:500 22px "Noto Serif Display",Georgia,serif;color:var(--vi);min-height:44px;display:flex;align-items:center}
+.fn{font-size:15px;color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
+.btn{min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.btn:hover{border-color:var(--cy)}
+label.mark{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:var(--cy)}
+label.mark input{width:22px;height:22px;accent-color:#72f2e6}
+.list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.list button{width:100%;text-align:left;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:flex;gap:12px}
+.list button:hover{border-color:var(--cy)}
+.list b{color:var(--cy);font-weight:600;flex:none;min-width:3.2em}
+.list .d{color:var(--cy)}
+.steps{display:grid;gap:6px;margin:16px 0}
+.steps button{display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:8px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.steps button span:first-child{color:var(--moon);font-family:"Noto Serif Display",serif}
+.steps i{color:var(--dim);font-size:15px}
+.bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--vi),var(--cy));justify-self:end}
+#q{width:100%;font-size:16px;padding:10px 14px;min-height:44px;border-radius:22px;border:1px solid var(--line);background:#070c22;color:var(--ink);margin-top:14px}
+mark{background:rgba(114,242,230,.25);color:inherit}
+.sk{white-space:pre-line}
+@media(min-width:980px){#close{display:none!important}}
+.note{font-size:14px;color:var(--dim);margin-top:28px}
+@media(prefers-reduced-motion:reduce){.grow,#stem,#stemglow,.seed,.rain,.shim{animation:none!important;stroke-dashoffset:0}#reader{transition:none}}
+</style>
+<script>window.LIGHT=1</script>
+<style>
+*,*::before,*::after{animation:none!important;transition:none!important}
+#rain,#seeds,.shim{display:none}
+.grow{opacity:1!important;transform:none!important}
+#stem,#stemglow{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+</style>
+</head>
+<body>
+<header>
+<p class="home"><a href="../">← Pure Bhakti Homeschool</a></p>
+<h1>Cutting Jungles</h1>
+<p>Clearing the jungle around the vine of bhakti: impersonalism, Māyāvāda and prākṛta-sahajiyā, answered by our ācāryas. Built on the Mādhurya-kādambinī tree of Śrīla Viśvanātha Cakravartī Ṭhākura · <span id="prog"></span></p>
+<div class="attr">
+<p><b>Mādhurya-kādambinī</b>, A Cloud Bank of Nectar, by Śrīla Viśvanātha Cakravartī Ṭhākura. Bhāvānuvāda (revelation of the author’s intent) and Pīyūṣa-varṣiṇī-vṛtti (the commentary that showers nectar) by Śrī Śrīmad Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja. First Edition, August 2018, Gaudiya Vedanta Publications.</p>
+<p>© 2018 Gaudiya Vedanta Publications. Some Rights Reserved. Except where otherwise noted, only the text (not the design, photos, art, etc.) of this book is licensed under the <a href="https://creativecommons.org/licenses/by-nd/4.0/">Creative Commons Attribution-No Derivative Works 4.0 International License</a>. Permissions beyond the scope of this license may be available at <a href="https://www.purebhakti.com/pluslicense">www.purebhakti.com/pluslicense</a>. Verse translations that are marked with an asterisk (*) are by Śrīla Bhaktivedānta Svāmī Mahārāja © Bhaktivedanta Book Trust International. All rights reserved.</p>
+<p>Source: <a href="https://www.mygvp.com">www.mygvp.com</a> · <a href="https://www.purebhakti.com">www.purebhakti.com</a>. The book’s words are reproduced unchanged; two of its diagrams (Third Shower, Texts 3h and 4f) are set out here as text. The tree, the stage names on it and the artwork are this page’s own and are not from the publisher.</p>
+<p>The jungle cards also quote Śrī Gauḍīya Patrikā (Bengali). Those passages are working English translations, not yet checked by a senior Vaiṣṇava, shown beside the scanned original page; scans from <a href="https://www.purebhakti.com">www.purebhakti.com</a>.</p>
+</div>
+</header>
+<nav class="chips" id="chips" aria-label="Stages"></nav>
+<main>
+<div id="treewrap">
+<svg id="tree" viewBox="0 0 480 1180" role="img" aria-label="The vine of bhakti growing from the field of the heart to the flower of prema">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a48"/><stop offset=".55" stop-color="#0a1030"/><stop offset="1" stop-color="#060a1c"/></linearGradient>
+<radialGradient id="moonG"><stop offset="0" stop-color="#fffdf2"/><stop offset=".7" stop-color="#f6efd2"/><stop offset="1" stop-color="#e9dfb8"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset=".4" stop-color="#a593ff" stop-opacity=".18"/><stop offset="1" stop-color="#a593ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#bffcf6" stop-opacity=".95"/><stop offset=".35" stop-color="#72f2e6" stop-opacity=".45"/><stop offset="1" stop-color="#72f2e6" stop-opacity="0"/></radialGradient>
+<radialGradient id="vglow"><stop offset="0" stop-color="#e3dcff" stop-opacity=".9"/><stop offset=".4" stop-color="#a593ff" stop-opacity=".4"/><stop offset="1" stop-color="#a593ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="pglow"><stop offset="0" stop-color="#fff0f8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffb6dc" stop-opacity=".35"/><stop offset="1" stop-color="#ffb6dc" stop-opacity="0"/></radialGradient>
+<linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0cf"/><stop offset="1" stop-color="#1b6f8f"/></linearGradient>
+<linearGradient id="bigLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8f93" stop-opacity=".85"/><stop offset="1" stop-color="#123c62" stop-opacity=".85"/></linearGradient>
+<linearGradient id="river" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a2a6a"/><stop offset=".5" stop-color="#3b4fa8"/><stop offset="1" stop-color="#1a2a6a"/></linearGradient>
+<linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1838"/><stop offset="1" stop-color="#050815"/></linearGradient>
+<linearGradient id="petal" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff9ccc"/><stop offset="1" stop-color="#fff1f8"/></linearGradient>
+</defs>
+<rect width="480" height="1180" fill="url(#sky)"/>
+<g id="stars"></g>
+<circle cx="240" cy="190" r="230" fill="url(#halo)"/>
+<circle cx="240" cy="190" r="118" fill="url(#moonG)" opacity=".93"/>
+<circle cx="208" cy="165" r="16" fill="#e6dcb6" opacity=".35"/><circle cx="270" cy="215" r="22" fill="#e6dcb6" opacity=".28"/><circle cx="262" cy="150" r="9" fill="#e6dcb6" opacity=".3"/>
+<g id="forest"></g>
+<g id="clouds"></g>
+<g id="rain"></g>
+<g id="ground">
+<path d="M0 960 Q120 940 240 952 T480 950 V1180 H0Z" fill="url(#soil)"/>
+<path d="M0 1004 Q120 990 240 1000 T480 996 V1030 Q360 1040 240 1032 T0 1036Z" fill="url(#river)" opacity=".85"/>
+<g class="shim"><path d="M30 1012 h60 M130 1018 h40 M300 1010 h70 M400 1020 h50 M200 1024 h30" stroke="#fbf6e4" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></g>
+<text x="420" y="1052" fill="#7f8bd0" font-size="13" font-style="italic" text-anchor="middle">Yamunā</text>
+</g>
+<g id="roots"></g>
+<path id="stemglow" d="" fill="none" stroke="#72f2e6" stroke-opacity=".18" stroke-width="18" stroke-linecap="round"/>
+<path id="stem" d="" fill="none" stroke="#9ff7ee" stroke-width="5" stroke-linecap="round"/>
+<g id="bigleaves"></g>
+<g id="branches"></g>
+<g id="flower"></g>
+<g id="items"></g>
+<g id="labels"></g>
+<g id="seeds"></g>
+</svg>
+<div id="tip"></div>
+</div>
+<aside id="reader" aria-live="polite"><div id="rin"></div></aside>
+</main>
+<script>
+{
+const IDX=[["s1-1",1,"1","Prayer to obtain divine blessings (Maṅgalācaraṇa)",0],["s1-2",1,"2","Special prayer to obtain divine blessings",0],["s1-3a",1,"3a","Śrī Bhagavān, the intrinsic form of rasa, is the shelter even of brahma, & He descends of His own accord",0],["s1-3b",1,"3b","Bhakti-devī is self-manifesting",0],["s1-3c",1,"3c","Bhakti is not caused by any type of pious act",0],["s1-3d",1,"3d","Is bhakti attained by the mercy of Bhagavān?",0],["s1-3e",1,"3e","The mercy of Bhagavān’s devotees is the cause of obtaining bhakti",0],["s1-4a",1,"4a","Bhagavān’s mercy potency is entrusted to the devotee",0],["s1-4b",1,"4b","Niṣkāma-karma and so forth are the gateway to bhakti",0],["s1-4c",1,"4c","Giving in charity, executing vows and so forth result in attaining bhakti in the mode of goodness",0],["s1-4d",1,"4d","Giving in charity, executing vows and so forth, for the sake of Bhagavān, results in attaining prema-bhakti",0],["s1-5a",1,"5a","In the absence of bhakti, practices like jñāna, karma and yoga are fruitless",0],["s1-5b",1,"5b","Bhakti is not dependent on any other process",0],["s1-5c",1,"5c","The futility of any practice devoid of bhakti",0],["s1-5d",1,"5d","In the performance of bhakti, considerations such as purity of time and place are not required",0],["s1-5e",1,"5e","In karma-yoga, errors in the utterance of mantras give rise to immense obstacles",0],["s1-5f",1,"5f","Jñāna-yoga is subservient to karma & the slightest deviation is condemned",0],["s1-5g",1,"5g","The eradication of lust, the disease of the heart, through bhakti",0],["s1-5h",1,"5h","Śāstra does not criticize even a depraved person in his performance of bhakti",0],["s1-5i",1,"5i","Ajāmila is accepted as a bhakta even though he chanted a mere semblance of the holy name",0],["s1-5j",1,"5j","Paths such as karma-yoga are dependent on bhakti",0],["s1-5k",1,"5k","The superiority of bhakti over mokṣa",0],["s1-5l",1,"5l","Jñāna is nourished by the mercy of bhakti",0],["s1-6a",1,"6a","Bhakti arises from bhakti",0],["s1-6b",1,"6b","One with mature intelligence is inclined toward bhakti",0],["s2-1",2,"1","Dualism and monism are not discussed herein",1],["s2-2a",2,"2a","The intrinsic nature of sādhana-bhakti & uttama-bhakti",1],["s2-2b",2,"2b","The first two leaves of the vine of bhakti: kleśa-ghnī & śubha-dā",1],["s2-2c",2,"2c","Rāga-bhakti & vaidhī-bhakti",1],["s2-3a",2,"3a","Five types of kleśa (misery)",1],["s2-3b",2,"3b","Four stages of sin (pāpa)",1],["s2-3c",2,"3c","The auspicious qualities bestowed by bhakti",1],["s2-4",2,"4","The removal of inauspiciousness & the attainment of auspiciousness",1],["s2-5a",2,"5a","The awakening of śraddhā (faith)",1],["s2-5b",2,"5b","Sādhu-saṅga – association with saintly personalities",2],["s2-5c",2,"5c","Bhajana-kriyā – performing the practices of devotion",3],["s2-6",2,"6","Utsāha-mayī – filled with short-lived enthusiasm",3],["s2-7",2,"7","Ghana-taralā – “thick and thin”, or irresolute, endeavour",3],["s2-8a",2,"8a","Vyūḍha-vikalpā – oscillation between resolve and doubt",3],["s2-8b",2,"8b","Bhakti does not arise from renunciation; rather, true renunciation arises from bhakti and is therefore pure",3],["s2-9",2,"9","Viṣaya-saṅgarā – battling attachment to the objects of the senses",3],["s2-10",2,"10","Niyamākṣamā – the inability to uphold vows",3],["s2-11",2,"11","Taraṅga-raṅgiṇī – delighting in the mundane benefits afforded by bhakti",3],["s3-1a",3,"1a","The four types of anarthas & a description of them",4],["s3-1b",3,"1b","By chanting the holy name, reciting prayers and constantly performing service, sevā-aparādhas are eradicated",4],["s3-1c",3,"1c","Performing sin on the strength of the holy name is nāma-aparādha",4],["s3-1d",3,"1d","On the path of bhakti, omitting any aṅga (limb) does not constitute an offence",4],["s3-1e",3,"1e","By taking shelter of bhāgavata-dharma, all obstacles are destroyed",4],["s3-1f",3,"1f","“Closing the eyes” does not mean ignorance",4],["s3-1g",3,"1g","The sevā-aparādhas mentioned in scripture cannot be disregarded",4],["s3-1h",3,"1h","Nāma-aparādha committed in ignorance is eradicated by constantly chanting the holy name",4],["s3-2a",3,"2a","Blasphemy of devotees – the first offence to the holy name",4],["s3-2b",3,"2b","Repenting and pleasing a Vaiṣṇava one has offended",4],["s3-2c",3,"2c","The constant chanting of unrepentant offenders is offensive",4],["s3-2d",3,"2d","Devotees are saintly even if devoid of qualities such as mercy",4],["s3-2e",3,"2e","The holy foot-dust of the mahā-bhāgavata cannot tolerate an offence",4],["s3-2f",3,"2f","The mahā-bhāgavata can bestow his mercy independently and indiscriminatingly",4],["s3-2g",3,"2g","Disregarding śrī guru – the third offence to the holy name",4],["s3-3a",3,"3a","Two types of sentient beings: independent and dependent",4],["s3-3b",3,"3b","The first type of independent sentient being, such as Śrī Nārāyaṇa, is beyond māyā",4],["s3-3c",3,"3c","The second type of independent sentient being, such as Lord Śiva, accepts the touch of māyā",4],["s3-3d",3,"3d","Lord Brahmā, a jīva, is also invested with the potency of the Supreme Lord",4],["s3-3e",3,"3e","According to one perspective, the mode of ignorance is superior to the mode of passion",4],["s3-3f",3,"3f","Two types of dependent entities: those covered by ignorance & those not covered by ignorance",4],["s3-3g",3,"3g","Jīvas liberated from ignorance: the jñānī merges with brahma, but the bhakta relishes the charming sweetness of Bhagavān",4],["s3-3h",3,"3h","The two types of living entities invested with the potency of Bhagavān",4],["s3-3i",3,"3i","Although Śrī Viṣṇu and Śiva are non-different, only Śrī Viṣṇu is to be worshipped",4],["s3-3j",3,"3j","Sometimes, a living entity invested with the potency of Bhagavān becomes Śiva",4],["s3-3k",3,"3k","Confusing the position of Lord Śiva and Lord Viṣṇu – the second offence to the holy name",4],["s3-3l",3,"3l","Blasphemy of the revealed Vedic literatures – the fourth offence to the holy name",4],["s3-4a",3,"4a","Anarthas that arise from the practice of bhakti",4],["s3-4b",3,"4b","The five stages of eradication of anarthas",4],["s3-4c",3,"4c","The sequence in which anarthas arising from aparādha are vanquished",4],["s3-4d",3,"4d","The offence of Citraketu Mahārāja is, in truth, not an offence",4],["s3-4e",3,"4e","Jaya and Vijaya voluntarily accepted an unfavourable mood toward Bhagavān",4],["s3-4f",3,"4f","The sequence in which anarthas arising from impious activities and bhakti are vanquished",4],["s3-5a",3,"5a","Śrī Nāma Prabhu conceals His power from offenders to the holy name, being displeased with them",4],["s3-5b",3,"5b","Offenders to nāma do not meet with Yamarāja, but they cannot become purified",4],["s3-5c",3,"5c","The mercy of the holy name destroys all types of anarthas",4],["s3-5d",3,"5d","Nāma-aparādha makes one consider that which is transcendental to be material",4],["s3-5e",3,"5e","How a taste for bhakti returns to one who has committed aparādha",4],["s3-5f",3,"5f","The bhakta is free from offences and prārabdha-karma, even if devoid of prema or undergoing external miseries",4],["s3-5g",3,"5g","Śrī Nāma Prabhu may not reveal Himself, despite being pleased with the devotee",4],["s3-5h",3,"5h","Bhagavān personally confers suffering upon His devotees to increase their humility and eagerness",4],["s4-1",4,"1","Niṣṭhitā-bhakti presented in accordance with the sequence written",5],["s4-2a",4,"2a","Niṣṭhā & symptoms of niṣṭhā",5],["s4-2b",4,"2b","The five obstacles to niṣṭhā",5],["s4-2c",4,"2c","Unaffected by emotions arising from passion and ignorance",5],["s4-3a",4,"3a","Niṣṭhā directly in bhakti herself & niṣṭhā in that which is favourable to bhakti",5],["s4-3b",4,"3b","Not desiring respect for oneself & offering all respect to others, etc. does not necessarily indicate niṣṭhā",5],["s4-3c",4,"3c","Niṣṭhā in kīrtana and so forth is actual niṣṭhā",5],["s5-1",5,"1","The awakening and symptoms of ruci & ruci as the factor that awakens āsakti",6],["s5-2",5,"2","Bhakti destroys ignorance & awakens a taste for bhakti",6],["s5-3",5,"3","Taste dependent on external excellence in relation to Bhagavān & taste",6],["s5-4",5,"4","The despondency and bliss of a person in whom ruci has awoken",6],["s6-1a",6,"1a","Ruci pertains to bhajana & āsakti pertains to bhajanīya",7],["s6-1b",6,"1b","At the stage of āsakti, the heart is like a clean mirror",7],["s6-1c",6,"1c","Effortless absorption of the mind in Bhagavān’s name, form, etc.",7],["s6-2a",6,"2a","The behaviour of one in āsakti upon seeing a sādhu",7],["s6-2b",6,"2b","Speaking to the reciter of Śrīmad-Bhāgavatam",7],["s6-2c",6,"2c","Submission of distress upon receiving darśana of a mahā-bhāgavata",7],["s6-2d",6,"2d","Searching for Bhagavān’s mercy in the activities of birds and animals",7],["s6-2e",6,"2e","Seeing some brāhmaṇa boys as the four Kumāras",7],["s6-2f",6,"2f","Behaving like a miserly merchant",7],["s6-2g",6,"2g","The opinions of various persons about one in āsakti",7],["s7-1a",7,"1a","Bhāva, the sprouting of three potencies: sat, cit and ānanda",8],["s7-1b",7,"1b","Bhāva is rarely attained (sudurlabhā) & it makes liberation seem trifling (mokṣa-laghutā-kṛt)",8],["s7-1c",7,"1c","A heart melted with bhāva drenches the limbs of Bhagavān",8],["s7-1d",7,"1d","A vision of Bhagavān through all one’s senses",8],["s7-1e",7,"1e","Remembrance of Bhagavān in wakefulness, dreaming and deep sleep",8],["s7-1f",7,"1f","A supremely pure sense of identity (“I”) and possessiveness (“mine”)",8],["s7-1g",7,"1g","Despite attempting to conceal the jewel of bhāva, it is identified by the learned",8],["s7-2a",7,"2a","Bhāva that arises through rāga-bhakti & bhāva that arises through vaidhī-bhakti",8],["s7-2b",7,"2b","Categories of bhāva",8],["s7-2c",7,"2c","Transformation of bhāva into sthāyi-bhāva and rasa",8],["s7-2d",7,"2d","Vrajendra-nandana Śrī Kṛṣṇa is the foundation of all rasas",8],["s8-1a",8,"1a","The transformation of the flower of bhāva into the fruit of prema",9],["s8-1b",8,"1b","Prema transforms the material tendencies of the devotee’s heart into spiritual ecstasy",9],["s8-1c",8,"1c","The fruit of prema: condensed pleasure (sāndrānanda-viśeṣātmā) & the ability to attract Kṛṣṇa (kṛṣṇākarṣiṇī)",9],["s8-1d",8,"1d","Simultaneously burning in separation from Bhagavān & being cooled by a vision of Him",9],["s8-1e",8,"1e","Distraught, even after attaining a sphūrti of Bhagavān",9],["s8-1f",8,"1f","Attracted by His devotee’s prema, Bhagavān gives His direct darśana and manifests His sweetness (mādhurya)",9],["s8-1g",8,"1g","The inexpressible bliss arising from darśana of Bhagavān",9],["s8-2a",8,"2a","Bhagavān reveals His beauty (saundarya) and fragrance (saurabhya)",9],["s8-2b",8,"2b","Bhagavān reveals His mellifluous voice (sausvarya) and the tenderness of His touch (saukumārya)",9],["s8-2c",8,"2c","Bhagavān reveals the sweetness of His taste (saurasya) and His magnanimity (audārya)",9],["s8-2d",8,"2d","Bhagavān reveals His inconceivable potency (acintya-śakti)",9],["s8-3a",8,"3a","Since the devotee is unable to experience the complete sweetness of Bhagavān, Bhagavān expands His compassion (kāruṇya)",9],["s8-3b",8,"3b","Kāruṇya – Bhagavān’s foremost potency",9],["s8-3c",8,"3c","The mercy potency manifests herself to the devotee through Bhagavān’s eyes",9],["s8-3d",8,"3d","Affection for His devotees is the emperor of all Bhagavān’s qualities",9],["s8-3e",8,"3e","In Śrī Bhagavān, even apparent faults are wondrous qualities",9],["s8-4a",8,"4a","By the mercy of Bhagavān, the devotee relishes His mādhurya",9],["s8-4b",8,"4b","Bhagavān glorifies His devotee",9],["s8-4c",8,"4c","The devotee expresses humility when glorified by Bhagavān",9],["s8-4d",8,"4d","The beautiful form of Śrī Bhagavān defies all worldly comparison",9],["s8-4e",8,"4e","The devotee’s darśana of Bhagavān’s dhāma and companions",9],["s8-4f",8,"4f","When Śrī Hari disappears, the devotee is plagued by various doubts",9],["s8-4g",8,"4g","The devotee’s entrance into the eternal pastimes (nitya-līlā)",9],["s8-5a",8,"5a","The sādhaka’s body cannot contain prema",9],["s8-5b",8,"5b","Scriptural evidence for ruci, āsakti and so forth",9],["s8-5c",8,"5c","The living entity’s bondage & the means by which he can become free from it",9],["s8-5d",8,"5d","Prema is far beyond liberation",9],["s8-5e",8,"5e","The sequence in which “I” and “mine” are gradually disengaged from worldliness and engaged in transcendence",9],["s8-5f",8,"5f","The sequence in which one is able to meditate upon Bhagavān",9],["s8-6",8,"6","The author’s prayer for eternal auspiciousness",9]];
+const SHOWERS=["","First Shower · Pre-eminence of Bhakti","Second Shower · The First Three Stages of Bhakti","Third Shower · Elimination of All Impediments to Bhakti","Fourth Shower · Flow of Ambrosia","Fifth Shower · Realization of Transcendental Taste","Sixth Shower · Enchantment of the Heart","Seventh Shower · Flow of Divine Rapture","Eighth Shower · Absolute Fulfilment of the Soul’s Yearning"];
+const ST=[
+ {n:"The field of the heart",g:"why bhakti stands above all",y:1148,r:null,k:"seed"},
+ {n:"Śraddhā",g:"the awakening of faith",y:935,k:"leaf"},
+ {n:"Sādhu-saṅga",g:"association with saints",y:878,r:[862,870],k:"leaf"},
+ {n:"Bhajana-kriyā",g:"the practice of devotional service",y:815,r:[768,850],k:"leaf",per:4},
+ {n:"Anartha-nivṛtti",g:"clearing obstacles to bhakti",y:690,r:[612,752],k:"leaf",per:5},
+ {n:"Niṣṭhā",g:"unshakeable resolve",y:572,r:[540,600],k:"leaf",per:4},
+ {n:"Ruci",g:"taste for bhajana",y:510,r:[492,528],k:"leaf",per:2},
+ {n:"Āsakti",g:"attachment to Śrī Kṛṣṇa",y:442,r:[414,472],k:"bud",per:5},
+ {n:"Bhāva",g:"transcendental emotion",y:362,r:[336,394],k:"jas",per:4},
+ {n:"Prema",g:"pure love for Śrī Kṛṣṇa",y:212,k:"light"}
+];
+const $=s=>document.querySelector(s);
+const NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=new Set(store.get("mk-done",[]));
+const byK={};IDX.forEach((r,i)=>byK[r[0]]={k:r[0],s:r[1],id:r[2],t:r[3],st:r[4],i});
+const svg=$("#tree");
+const el=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const delay=y=>(0.4+(1120-y)/1120*3.2).toFixed(2)+"s";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// stars, forest, clouds, rain, seeds
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+for(let i=0;i<90;i++)el("circle",{cx:rnd()*480,cy:rnd()*620,r:(rnd()*1.1+.3).toFixed(2),fill:"#fff",opacity:(rnd()*.6+.2).toFixed(2)},$("#stars"));
+const F=$("#forest");
+[[-20,760,95],[40,840,80],[-10,900,70],[470,770,95],[430,850,80],[495,905,70]].forEach(([x,y,r])=>{
+ el("rect",{x:x-5,y:y,width:10,height:960-y,fill:"#0a1131"},F);
+ el("ellipse",{cx:x,cy:y,rx:r,ry:r*.8,fill:"#0b1438"},F);
+ el("ellipse",{cx:x+(x<240?r*.25:-r*.25),cy:y-r*.35,rx:r*.6,ry:r*.35,fill:"#121d4c",opacity:".8"},F);
+ for(let j=0;j<9;j++)el("circle",{cx:x+(rnd()-.5)*r*1.4,cy:y+(rnd()-.5)*r,r:1.6,fill:rnd()<.5?"#72f2e6":"#a593ff",opacity:".75"},F);
+});
+const C=$("#clouds");
+[[60,70,1],[150,48,.8],[400,64,1],[330,40,.75],[20,120,.7],[470,118,.7]].forEach(([x,y,s])=>{
+ [[0,0,46],[-38,10,32],[38,8,34],[0,16,40]].forEach(([dx,dy,r])=>el("circle",{cx:x+dx*s,cy:y+dy*s,r:r*s,fill:"#1a2457",opacity:".88"},C));
+ el("path",{d:`M${x-60*s} ${y-6*s} Q${x} ${y-56*s} ${x+60*s} ${y-6*s}`,stroke:"#fbf6e4",fill:"none","stroke-opacity":".35","stroke-width":"1.5"},C);
+});
+const R=$("#rain");
+for(let g=0;g<3;g++){const gr=el("g",{class:"rain",style:`animation-delay:-${g*0.93}s`},R);
+ for(let i=0;i<22;i++){const x=rnd()*480,y=120+rnd()*820;el("line",{x1:x,y1:y,x2:x-2,y2:y+16,stroke:"#9ff7ee","stroke-opacity":".22","stroke-width":"1"},gr)}}
+const SD=$("#seeds");
+for(let i=0;i<26;i++){const c=el("circle",{cx:20+rnd()*440,cy:600+rnd()*420,r:(1.6+rnd()*1.6).toFixed(1),fill:rnd()<.6?"#bffcf6":"#fff3c4",class:"seed",style:`animation-duration:${(10+rnd()*9).toFixed(1)}s;animation-delay:-${(rnd()*18).toFixed(1)}s`},SD)}
+
+// stem
+const SP="M240 975 C215 880 265 800 240 700 S215 520 240 420 S262 290 240 210";
+$("#stem").setAttribute("d",SP);$("#stemglow").setAttribute("d",SP);
+const stemPts=[];{const p=$("#stem"),L=p.getTotalLength();for(let i=0;i<=300;i++){const q=p.getPointAtLength(L*i/300);stemPts.push([q.x,q.y])}}
+const sx=y=>{let b=stemPts[0];for(const q of stemPts)if(Math.abs(q[1]-y)<Math.abs(b[1]-y))b=q;return b[0]};
+const quad=(a,c,b,t)=>[(1-t)**2*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)**2*a[1]+2*(1-t)*t*c[1]+t*t*b[1]];
+const ang=(a,c,b,t)=>{const dx=2*(1-t)*(c[0]-a[0])+2*t*(b[0]-c[0]),dy=2*(1-t)*(c[1]-a[1])+2*t*(b[1]-c[1]);return Math.atan2(dy,dx)*180/Math.PI};
+
+const items=$("#items"),BR=$("#branches"),pos={};
+function drawItem(r,x,y,a,kind){
+ const g=el("g",{class:"it"+(done.has(r.k)?" done":""),"data-k":r.k,tabindex:"0",role:"button","aria-label":`Text ${r.id}: ${r.t}`},items);
+ const w=el("g",{class:reduce?"":"grow",style:`animation-delay:${delay(y)}`},g);
+ const halo={seed:"vglow",leaf:"glow",bud:"pglow",jas:"pglow",light:"pglow"}[kind];
+ el("circle",{cx:x,cy:y,r:kind=="jas"?20:15,fill:`url(#${halo})`},w);
+ if(kind=="leaf")el("ellipse",{class:"b",cx:x,cy:y,rx:11,ry:5,fill:"url(#leafG)",transform:`rotate(${a} ${x} ${y})`},w);
+ else if(kind=="seed")el("circle",{class:"b",cx:x,cy:y,r:4.5,fill:"#c9bcff"},w);
+ else if(kind=="bud")el("ellipse",{class:"b",cx:x,cy:y,rx:5,ry:7.5,fill:"#ffd9ec",transform:`rotate(${a+90} ${x} ${y})`},w);
+ else if(kind=="jas"){for(let p=0;p<5;p++){const t=p*72*Math.PI/180;el("ellipse",{cx:x+Math.cos(t)*5.5,cy:y+Math.sin(t)*5.5,rx:5,ry:3,fill:"#fff7dc",transform:`rotate(${p*72} ${x+Math.cos(t)*5.5} ${y+Math.sin(t)*5.5})`},w)}el("circle",{class:"b",cx:x,cy:y,r:2.8,fill:"#ffd76a"},w)}
+ else el("circle",{class:"b",cx:x,cy:y,r:5,fill:"#fff0f8"},w);
+ el("circle",{class:"hit",cx:x,cy:y,r:14},g);
+ pos[r.k]=[x,y];
+}
+function branchSet(list,st){
+ const n=list.length,per=st.per||5,nb=Math.ceil(n/per),[y0,y1]=st.r;let k=0;
+ for(let b=0;b<nb;b++){
+  const y=y1-(b+.5)*(y1-y0)/nb,side=b%2?1:-1,x0=sx(y),L=Math.min(150,110+(b%3)*18);
+  const a=[x0,y],c=[x0+side*L*.5,y+12],e=[x0+side*L,y-30];
+  el("path",{d:`M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${e[0]} ${e[1]}`,stroke:"#5fd9cf","stroke-opacity":".75","stroke-width":"2.2",fill:"none",class:reduce?"":"grow",style:`animation-delay:${delay(y)}`},BR);
+  const cnt=Math.min(per,n-k);
+  for(let j=0;j<cnt;j++,k++){const t=cnt==1?.8:.4+.6*j/(cnt-1);const [x,yy]=quad(a,c,e,t);drawItem(list[k],x,yy,ang(a,c,e,t)-side*30,st.k)}
+ }
+}
+const groups=ST.map((_,i)=>IDX.filter(r=>r[4]==i).map(r=>byK[r[0]]));
+// roots (First Shower)
+{const RT=$("#roots"),ends=[[50,1095],[140,1108],[240,1112],[340,1108],[430,1095]],list=groups[0];let k=0;
+ ends.forEach((e,b)=>{const a=[240,978],c=[240+(e[0]-240)*.3,1060];
+  el("path",{d:`M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${e[0]} ${e[1]}`,stroke:"#a593ff","stroke-opacity":".6","stroke-width":"2.4",fill:"none"},RT);
+  const cnt=b<list.length%5?Math.ceil(list.length/5):Math.floor(list.length/5);
+  for(let j=0;j<cnt&&k<list.length;j++,k++){const t=.3+.7*j/Math.max(1,cnt-1);const [x,y]=quad(a,c,e,t);drawItem(list[k],x,y,0,"seed")}
+ });
+ const lot=el("g",{},RT);for(let p=0;p<8;p++)el("ellipse",{cx:240,cy:968,rx:7,ry:20,fill:"#ffd9ec",opacity:".85",transform:`rotate(${p*45} 240 982)`},lot);el("circle",{cx:240,cy:982,r:9,fill:"#ffd76a"},lot);
+}
+// big leaves + śraddhā items
+{const BL=$("#bigleaves"),list=groups[1];const x0=sx(948);
+ const mk=(side,txt1,txt2)=>{const tip=[x0+side*178,912];const g=el("g",{class:reduce?"":"grow",style:`animation-delay:${delay(948)}`},BL);
+  el("path",{d:`M${x0} 950 Q${x0+side*70} 990 ${tip[0]} ${tip[1]} Q${x0+side*90} 870 ${x0} 950Z`,fill:"url(#bigLeaf)",stroke:"#72f2e6","stroke-opacity":".5"},g);
+  el("path",{d:`M${x0} 950 Q${x0+side*90} 935 ${tip[0]} ${tip[1]}`,stroke:"#9ff7ee","stroke-opacity":".5",fill:"none"},g);
+  const t=el("text",{x:x0+side*112,y:972,fill:"#bdf5ef","font-size":"13","font-style":"italic","text-anchor":"middle"},g);t.textContent=txt1;
+  const t2=el("text",{x:x0+side*112,y:988,fill:"#a9a6cf","font-size":"13","text-anchor":"middle"},g);t2.textContent=txt2;
+  return [[x0,950],[x0+side*90,935],tip]};
+ const L=mk(-1,"kleśa-ghnī","destroys all misery"),Rr=mk(1,"śubha-dā","bestows auspiciousness");
+ list.forEach((r,i)=>{const left=i<5,arr=left?L:Rr,cnt=left?5:list.length-5,j=left?i:i-5;const t=.35+.6*j/Math.max(1,cnt-1);const [x,y]=quad(...arr,t);drawItem(r,x,y,ang(...arr,t),"leaf")});
+}
+[2,3,4,5,6,7,8].forEach(i=>branchSet(groups[i],ST[i]));
+// flower of prema
+{const FL=$("#flower"),cx=240,cy=212,g=el("g",{class:reduce?"":"grow",style:"animation-delay:3.3s"},FL);
+ el("circle",{cx,cy,r:120,fill:"url(#pglow)"},g);
+ const rasas=["śānta","dāsya","sakhya","vātsalya","mādhurya"];
+ rasas.forEach((n,p)=>{const a=(-90+p*72+36)*Math.PI/180,px=cx+Math.cos(a)*62,py=cy+Math.sin(a)*62;
+  el("ellipse",{cx:px,cy:py,rx:34,ry:56,fill:"url(#petal)",opacity:".9",stroke:"#ffe3f1","stroke-opacity":".8",transform:`rotate(${p*72+36} ${px} ${py})`},g);
+  const t=el("text",{x:cx+Math.cos(a)*78,y:cy+Math.sin(a)*78+5,fill:"#5a1f45","font-size":"14","font-style":"italic","text-anchor":"middle"},g);t.textContent=n});
+ el("circle",{cx,cy,r:40,fill:"#fff4fa",stroke:"#ffd76a","stroke-width":"2"},g);
+ const list=groups[9];list.forEach((r,i)=>{const a=(-90+i*360/list.length)*Math.PI/180;drawItem(r,cx+Math.cos(a)*150,cy+Math.sin(a)*150*.92,0,"light")});
+}
+// labels
+const LB=$("#labels");
+ST.forEach((s,i)=>{if(i==9){const g=el("g",{class:"lab prema",tabindex:"0",role:"button","data-st":9,"aria-label":`Prema, ${groups[9].length} texts`},LB);const w2=el("g",{class:reduce?"":"grow",style:"animation-delay:3.4s"},g);el("circle",{cx:240,cy:212,r:40},w2);const t=el("text",{x:240,y:212},w2);t.textContent="Prema";const t2=el("text",{x:240,y:230,class:"sub"},w2);t2.textContent="pure love";return}
+ const x=i==0||i==9?240:sx(s.y),w=Math.max(s.n.length*11.5+36,s.g.length*7+30),h=46;
+ const g=el("g",{class:"lab",tabindex:"0",role:"button","data-st":i,"aria-label":`${s.n}, ${groups[i].length} texts`},LB);
+ const w2=el("g",{class:reduce?"":"grow",style:`animation-delay:${delay(s.y)}`},g);
+ el("rect",{x:x-w/2,y:s.y-h/2,width:w,height:h,rx:12},w2);
+ const t=el("text",{x,y:s.y-3},w2);t.textContent=s.n;
+ const t2=el("text",{x,y:s.y+15,class:"sub"},w2);t2.textContent=s.g;
+});
+
+// interaction on tree
+const tip=$("#tip");
+svg.addEventListener("click",e=>{const it=e.target.closest(".it");if(it){go(it.dataset.k);return}const lb=e.target.closest(".lab");if(lb)go("stage-"+lb.dataset.st)});
+svg.addEventListener("keydown",e=>{if(e.key!="Enter"&&e.key!=" ")return;const it=e.target.closest(".it"),lb=e.target.closest(".lab");if(it||lb){e.preventDefault();go(it?it.dataset.k:"stage-"+lb.dataset.st)}});
+svg.addEventListener("pointermove",e=>{const it=e.target.closest(".it");if(!it||e.pointerType!="mouse"){tip.style.display="none";return}const r=byK[it.dataset.k],b=$("#treewrap").getBoundingClientRect();tip.textContent=`${r.s}.${r.id} · ${r.t}`;tip.style.display="block";tip.style.left=Math.min(e.clientX-b.left+14,b.width-270)+"px";const th=tip.offsetHeight;tip.style.top=(e.clientY+14+th>innerHeight-8?e.clientY-b.top-th-14:e.clientY-b.top+14)+"px"});
+svg.addEventListener("pointerleave",()=>tip.style.display="none");
+
+// chips
+$("#chips").innerHTML=`<button data-h="home">Overview</button>`+ST.map((s,i)=>`<button data-h="stage-${i}">${esc(s.n)}<small>${groups[i].length}</small></button>`).join("");
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.h)});
+
+// data
+let DATA=null,loading=null;
+function load(){if(loading)return loading;loading=(async()=>{const res=await fetch("data.json");const rd=res.body.getReader();let got=0,parts=[];for(;;){const {done:d,value}=await rd.read();if(d)break;parts.push(value);got+=value.length;const p=$("#ldg");if(p)p.textContent=`Gathering the nectar… ${Math.round(got/1024)} KB of about 830 KB`}const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());DATA={};JSON.parse(txt).forEach(d=>DATA[d.k]=d)})();return loading}
+load().catch(()=>{});
+
+const rin=$("#rin"),reader=$("#reader");
+function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
+function prog(){$("#prog").textContent=`${done.size} of ${IDX.length} texts studied`}
+function setOn(k,st){document.querySelectorAll(".it.on,.lab.on").forEach(e=>e.classList.remove("on"));if(k){const e=document.querySelector(`.it[data-k="${k}"]`);if(e)e.classList.add("on")}if(st!=null){const e=document.querySelector(`.lab[data-st="${st}"]`);if(e)e.classList.add("on")}
+ document.querySelectorAll("#chips button").forEach(b=>b.classList.toggle("on",b.dataset.h===(st!=null?"stage-"+st:k?"stage-"+byK[k].st:"home")))}
+const closeBtn=`<button id="close" class="btn" type="button">Back to the tree</button>`;
+function blocks(bs){return bs.map(([t,x])=>t=="v"?`<div class="v">${esc(x)}</div>`:t=="q"?`<p class="q">${esc(x)}</p>`:`<p>${esc(x)}</p>`).join("")}
+function listHTML(rs){return `<ul class="list">${rs.map(r=>`<li><button data-h="${r.k}"><b>${r.s}.${esc(r.id)}</b><span>${esc(r.t)}${done.has(r.k)?' <span class="d">· studied</span>':''}</span></button></li>`).join("")}</ul>`}
+function home(){
+ const last=store.get("mk-last",null),mx=Math.max(...groups.map(g=>g.length));
+ rin.innerHTML=closeBtn+`<p class="kick">How to use this tree</p><h2>The vine grows from the field of the heart to the flower of prema</h2>
+ <p>Every leaf, bud, blossom and seed of light on the tree is one text of the book, all ${IDX.length} across the eight Showers of Nectar. Tap one to read its Sanskrit, the Bhāvānuvāda and the Pīyūṣa-varṣiṇī-vṛtti. Tap a stage name to see all its texts.</p>
+ ${last&&byK[last]?`<div class="row"><button class="btn" data-h="${last}">Continue with ${byK[last].s}.${esc(byK[last].id)} · ${esc(byK[last].t)}</button></div>`:""}
+ <h3>The stages, root to flower</h3>
+ <div class="steps">${ST.map((s,i)=>`<button data-h="stage-${i}"><span>${esc(s.n)}</span><i>${esc(s.g)}</i><span class="bar" style="width:${Math.max(8,groups[i].length/mx*120)}px" title="${groups[i].length} texts"></span></button>`).join("")}</div>
+ <h3>Search the book</h3><input id="q" type="search" placeholder="A word, like humility or kīrtana" autocomplete="off"><div id="res"></div>
+ <p class="note">Text © 2018 Gaudiya Vedanta Publications, under the Creative Commons Attribution-No Derivative Works 4.0 International License. Full attribution is at the top of the page.</p>`;
+ setOn(null,null);
+}
+function stage(i){const s=ST[i],rs=groups[i],shs=[...new Set(rs.map(r=>r.s))];
+ rin.innerHTML=closeBtn+`<p class="kick">${esc(shs.map(x=>SHOWERS[x]).join(" · "))}</p><h2>${esc(s.n)}</h2><p>${esc(s.g[0].toUpperCase()+s.g.slice(1))}. ${rs.length} text${rs.length>1?"s":""} at this stage of the vine.</p>${listHTML(rs)}`;
+ setOn(null,i);
+}
+async function text(k){const r=byK[k];store.set("mk-last",k);setOn(k,null);
+ const head=closeBtn+`<p class="kick">${esc(SHOWERS[r.s])} · ${esc(ST[r.st].n)}</p><h2>Text ${esc(r.id)} · ${esc(r.t)}</h2>`;
+ if(!DATA){rin.innerHTML=head+`<p id="ldg">Gathering the nectar…</p>`;try{await load()}catch(e){rin.innerHTML=head+`<p>The book text could not load. Check the connection and tap the leaf again.</p>`;return}if(location.hash.slice(1)!==k)return}
+ const d=DATA[k],p=IDX[r.i-1],n=IDX[r.i+1];
+ rin.innerHTML=head+(d.sk?`<div class="sk">${esc(d.sk)}</div>`:"")+
+ `<h3>Bhāvānuvāda</h3>${blocks(d.bh)}`+
+ (d.co.length?`<details id="com"><summary>Pīyūṣa-varṣiṇī-vṛtti, the commentary</summary>${blocks(d.co)}${d.fn.length?`<div class="fn">${d.fn.map(f=>`<p>${esc(f)}</p>`).join("")}</div>`:""}</details>`:"")+
+ `<div class="row"><label class="mark"><input type="checkbox" id="studied" ${done.has(k)?"checked":""}> I have studied this text</label></div>
+ <div class="row">${p?`<button class="btn" data-h="${p[0]}">← ${p[1]}.${esc(p[2])}</button>`:""}<button class="btn" data-h="stage-${r.st}">All of ${esc(ST[r.st].n)}</button>${n?`<button class="btn" data-h="${n[0]}">${n[1]}.${esc(n[2])} →</button>`:""}</div>`;
+ const op=store.get("mk-com",false);if(op&&$("#com"))$("#com").open=true;
+ if($("#com"))$("#com").addEventListener("toggle",e=>store.set("mk-com",e.target.open));
+ $("#studied").addEventListener("change",e=>{e.target.checked?done.add(k):done.delete(k);store.set("mk-done",[...done]);document.querySelector(`.it[data-k="${k}"]`)?.classList.toggle("done",e.target.checked);prog()});
+}
+function route(){const h=location.hash.slice(1);
+ if(byK[h])text(h);else if(/^stage-\d$/.test(h))stage(+h.slice(6));else if(h.startsWith("j-")&&window.JUNGLE){rin.innerHTML=closeBtn+JUNGLE.html(h);setOn(null,null);JUNGLE.after(h)}else home();
+ if(h&&h!=="home")reader.classList.add("open");reader.scrollTop=0;
+}
+rin.addEventListener("click",e=>{if(e.target.id=="close"){reader.classList.remove("open");return}const b=e.target.closest("[data-h]");if(b)go(b.dataset.h)});
+let qt;rin.addEventListener("input",e=>{if(e.target.id!="q")return;clearTimeout(qt);qt=setTimeout(()=>search(e.target.value.trim()),200)});
+async function search(q){const res=$("#res");if(!res)return;if(q.length<3){res.innerHTML="";return}
+ if(!DATA){res.innerHTML=`<p id="ldg">Gathering the nectar…</p>`;await load()}
+ const ql=q.toLowerCase(),hits=[];
+ for(const r of IDX){const d=DATA[r[0]],all=[r[3],d.sk,...d.bh.map(b=>b[1]),...d.co.map(b=>b[1])].join(" "),i=all.toLowerCase().indexOf(ql);if(i>=0){const a=Math.max(0,i-60),s=all.slice(a,i+q.length+80);hits.push([r,s,i-a])}}
+ res.innerHTML=hits.length?`<p>${hits.length} text${hits.length>1?"s":""} mention “${esc(q)}”.</p><ul class="list">${hits.slice(0,60).map(([r,s,o])=>`<li><button data-h="${r[0]}"><b>${r[1]}.${esc(r[2])}</b><span>${esc(r[3])}<br><small>…${esc(s.slice(0,o))}<mark>${esc(s.slice(o,o+q.length))}</mark>${esc(s.slice(o+q.length))}…</small></span></button></li>`).join("")}</ul>`:`<p>No text mentions “${esc(q)}”.</p>`;
+}
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,.it,.lab"))return;const h=location.hash.slice(1);if(!byK[h])return;const r=byK[h];if(e.key=="ArrowRight"&&IDX[r.i+1])go(IDX[r.i+1][0]);if(e.key=="ArrowLeft"&&IDX[r.i-1])go(IDX[r.i-1][0]);if(e.key=="Escape")reader.classList.remove("open")});
+addEventListener("hashchange",route);
+addEventListener("claude:export",e=>e.detail.setRows("#rin",IDX.map(r=>({Shower:r[1],Text:r[2],Title:r[3],Stage:ST[r[4]].n,Studied:done.has(r[0])?"yes":""}))));
+window.MK={svg,ST,sx,go,route};
+prog();route();
+}
+</script>
+<script src="jungle.js"></script>
+</body>
+</html>
