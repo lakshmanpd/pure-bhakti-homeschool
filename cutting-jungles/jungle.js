@@ -199,7 +199,7 @@ function lionTo(y){y=Math.max(300,Math.min(985,y));
  const x=M.sx(Math.min(975,y))-128;lion.style.transform=`translate(${x}px,${y}px)`}
 let pinned=false;
 function onScroll(){if(pinned)return;const r=svg.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
- const cy=innerHeight*0.55;lionTo((cy-r.top)/r.height*1120)}
+ const cy=innerHeight*0.55;lionTo((cy-r.top)/r.height*1180)}
 addEventListener("scroll",()=>{pinned=false;requestAnimationFrame(onScroll)},{passive:true});
 lionTo(985);setTimeout(onScroll,50);
 // switch and progress in the header
